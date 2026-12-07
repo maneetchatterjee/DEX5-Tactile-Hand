@@ -1,0 +1,24 @@
+{
+  "requested_steps": 20000,
+  "actual_steps": 141312,
+  "initial_steps": 120832,
+  "additional_steps": 20480,
+  "resumed": true,
+  "elapsed_s": 80.35075783729553,
+  "seed": 17,
+  "algorithm": "Residual PPO",
+  "action_mode": "residual",
+  "tactile": false,
+  "device": "cpu",
+  "physics_timestep_s": 0.002,
+  "contact_solref": [
+    0.008,
+    1.0
+  ],
+  "contact_solimp": [
+    0.95,
+    0.99,
+    0.001
+  ],
+  "final_evaluation_solver_changed": true
+}

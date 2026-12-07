@@ -1,0 +1,74 @@
+[
+  {
+    "policy": "scripted",
+    "label": "Reference",
+    "trials": 40,
+    "successes": 40,
+    "success_rate": 1.0,
+    "wilson95": [
+      0.9123754607496077,
+      1
+    ],
+    "successes_with_proxy_overlap_at_most_1mm": 40,
+    "trials_with_proxy_overlap_over_1mm": 0,
+    "maximum_flexion_hyperextension_deg": 0.0805830287241579,
+    "mean_final_lift_mm": 46.38811106614851,
+    "mean_peak_force_N": 18.730379054429186,
+    "maximum_proxy_self_penetration_mm": 0.0,
+    "mean_return": 1578.1230064712195
+  },
+  {
+    "policy": "ppo",
+    "label": "PPO + tactile",
+    "trials": 40,
+    "successes": 40,
+    "success_rate": 1.0,
+    "wilson95": [
+      0.9123754607496077,
+      1
+    ],
+    "successes_with_proxy_overlap_at_most_1mm": 40,
+    "trials_with_proxy_overlap_over_1mm": 0,
+    "maximum_flexion_hyperextension_deg": 0.1497895118461415,
+    "mean_final_lift_mm": 45.98855044780238,
+    "mean_peak_force_N": 17.802929972681852,
+    "maximum_proxy_self_penetration_mm": 0.0,
+    "mean_return": 1542.0155632848798
+  },
+  {
+    "policy": "ppo_no_tactile",
+    "label": "PPO, tactile masked",
+    "trials": 40,
+    "successes": 40,
+    "success_rate": 1.0,
+    "wilson95": [
+      0.9123754607496077,
+      1
+    ],
+    "successes_with_proxy_overlap_at_most_1mm": 40,
+    "trials_with_proxy_overlap_over_1mm": 0,
+    "maximum_flexion_hyperextension_deg": 0.13141498477938968,
+    "mean_final_lift_mm": 45.57108937338305,
+    "mean_peak_force_N": 16.227577705152825,
+    "maximum_proxy_self_penetration_mm": 0.0,
+    "mean_return": 1549.0606431146684
+  },
+  {
+    "policy": "random",
+    "label": "Random",
+    "trials": 40,
+    "successes": 0,
+    "success_rate": 0.0,
+    "wilson95": [
+      0,
+      0.08762453925039232
+    ],
+    "successes_with_proxy_overlap_at_most_1mm": 0,
+    "trials_with_proxy_overlap_over_1mm": 1,
+    "maximum_flexion_hyperextension_deg": 0.09419742565457347,
+    "mean_final_lift_mm": -77.00159826040357,
+    "mean_peak_force_N": 19.673906136891908,
+    "maximum_proxy_self_penetration_mm": 3.588010338634764,
+    "mean_return": -20.876707979853393
+  }
+]
