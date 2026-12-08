@@ -1,8 +1,10 @@
-# DEX5 - Tactile hand control showcase
+# MAM-Hand — Maneet Anthropomorphic Manipulator
 
 **Finger-motion videos, simulated tactile sensing, residual PPO, and recorded results.**
 
-[![Public artifact checks](https://github.com/maneetchatterjee/DEX5-Tactile-Hand/actions/workflows/verify.yml/badge.svg)](https://github.com/maneetchatterjee/DEX5-Tactile-Hand/actions/workflows/verify.yml)
+MAM-Hand is the public simulation and media showcase for the earlier five-finger prototype. The newer **MAM-25** CAD revision remains private and is not represented by these benchmark results. The former working name was DEX5; archived recordings may retain that label. This project is not affiliated with Unitree.
+
+[![Public artifact checks](https://github.com/maneetchatterjee/MAM-Hand/actions/workflows/verify.yml/badge.svg)](https://github.com/maneetchatterjee/MAM-Hand/actions/workflows/verify.yml)
 
 **Design files are withheld at the owner's request.** This repository does not distribute native CAD, STEP files, meshes, robot geometry descriptions, or CAD-generation scripts. The complete design and runnable model remain in the owner's local workspace.
 
@@ -91,7 +93,7 @@ Each released policy received 141,312 training steps across two model stages. So
 
 ## Public control code
 
-- `robotics/dex5_env.py`: Gymnasium observations, residual commands, reward and evaluation logic.
+- `robotics/mam_env.py`: Gymnasium observations, residual commands, reward and evaluation logic.
 - `robotics/kinematics.py`: bounded fingertip inverse kinematics using a supplied MuJoCo model.
 - `robotics/launch.py`: viewer and controller entry point.
 - `robotics/scripts/run_experiment.py`: PPO training and evaluation.
@@ -103,7 +105,7 @@ Execution requires authorised private MJCF scenes, configuration and geometry. T
 
 MP4 files and poster images are under `robotics/results/`. The [motion gallery](robotics/results/upright_finger_movements/WATCH_VIDEOS.html) can be opened after cloning. Aggregate results and training histories are included. Exact joint trajectories, construction metadata and inverse-kinematics target data are excluded.
 
-[Download the media-only release](https://github.com/maneetchatterjee/DEX5-Tactile-Hand/releases/latest)
+[Download the media-only release](https://github.com/maneetchatterjee/MAM-Hand/releases/latest)
 
 ## Repository checks
 

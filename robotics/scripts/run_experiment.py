@@ -6,10 +6,10 @@ import torch
 from stable_baselines3 import PPO
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.env_checker import check_env
-from dex5_env import Dex5Env,scripted_action,ROOT
+from mam_env import MamHandEnv,scripted_action,ROOT
 
 def evaluate(model,episodes=20,kind='ppo',video=False,tactile=True,save_evaluation=True):
-    env=Dex5Env(visual=video,action_mode='residual' if kind.startswith('ppo') else 'direct',tactile=tactile);records=[];frames=[];trace=[]
+    env=MamHandEnv(visual=video,action_mode='residual' if kind.startswith('ppo') else 'direct',tactile=tactile);records=[];frames=[];trace=[]
     env.policy_label={'scripted':'Reference controller','ppo':'Residual PPO | tactile observations','ppo_no_tactile':'Residual PPO | tactile inputs masked','random':'Random control'}[kind]
     for k in range(episodes):
         obs,_=env.reset(seed=3000+k);ret=0;max_penetration=0.;peak_force=0.;max_hold=0;max_hyperextension=0.
@@ -43,7 +43,7 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--steps',type=int,default=120000);p.add_argument('--mode',choices=['train','evaluate','baseline','check','render'],default='train');p.add_argument('--video',action='store_true');p.add_argument('--episodes',type=int,default=20);p.add_argument('--no-tactile',action='store_true');p.add_argument('--resume',action='store_true');args=p.parse_args()
     torch.set_num_threads(2)
     if args.mode=='check':
-        env=Dex5Env();check_env(env,warn=True);print('Gymnasium environment check passed');return
+        env=MamHandEnv();check_env(env,warn=True);print('Gymnasium environment check passed');return
     if args.mode=='baseline':
         evaluate(None,args.episodes,'scripted',args.video);evaluate(None,args.episodes,'random',False);return
     checkpoint=ROOT/('results/ppo_no_tactile' if args.no_tactile else 'results/ppo_tactile')
@@ -53,7 +53,7 @@ def main():
         evaluate(model,1,'ppo_no_tactile' if args.no_tactile else 'ppo',True,tactile=not args.no_tactile,save_evaluation=False)
         return
     if args.mode=='train':
-        env=Monitor(Dex5Env(tactile=not args.no_tactile),str(ROOT/('results/train_no_tactile_monitor.csv' if args.no_tactile else 'results/train_monitor.csv')))
+        env=Monitor(MamHandEnv(tactile=not args.no_tactile),str(ROOT/('results/train_no_tactile_monitor.csv' if args.no_tactile else 'results/train_monitor.csv')))
         model=PPO.load(checkpoint,env=env,device='cpu') if args.resume else PPO('MlpPolicy',env,seed=17,n_steps=1024,batch_size=128,n_epochs=5,learning_rate=3e-4,gamma=.99,policy_kwargs=dict(net_arch=[128,128],log_std_init=-.7),verbose=1,device='cpu',tensorboard_log=str(ROOT/'results/tensorboard'))
         initial_steps=model.num_timesteps;started=time.time();model.learn(total_timesteps=args.steps,reset_num_timesteps=not args.resume);model.save(checkpoint)
         (ROOT/('results/training_no_tactile_run.json' if args.no_tactile else 'results/training_run.json')).write_text(json.dumps(dict(requested_steps=args.steps,actual_steps=model.num_timesteps,initial_steps=initial_steps,additional_steps=model.num_timesteps-initial_steps,resumed=args.resume,elapsed_s=time.time()-started,seed=17,algorithm='Residual PPO',action_mode='residual',tactile=not args.no_tactile,device='cpu',physics_timestep_s=float(env.model.opt.timestep),contact_solref=env.model.geom_solref[0].tolist(),contact_solimp=env.model.geom_solimp[0].tolist()),indent=2));env.close()

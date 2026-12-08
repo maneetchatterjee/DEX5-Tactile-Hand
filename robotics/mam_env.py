@@ -7,7 +7,7 @@ from gymnasium import spaces
 import mujoco
 
 ROOT=Path(__file__).resolve().parent
-class Dex5Env(gym.Env):
+class MamHandEnv(gym.Env):
     metadata={'render_modes':['rgb_array'],'render_fps':50}
     def __init__(self,visual=False,tactile=True,randomize=True,render_mode=None,action_mode='residual'):
         self.model=mujoco.MjModel.from_xml_path(str(ROOT/'assets'/('dex5.xml' if visual else 'dex5_fast.xml')))
@@ -115,7 +115,7 @@ class Dex5Env(gym.Env):
         out=Image.new('RGB',(1280,720),(22,27,35));out.paste(Image.fromarray(frame),(0,0));draw=ImageDraw.Draw(out)
         fontpath='C:/Windows/Fonts/segoeui.ttf'
         font=ImageFont.truetype(fontpath,20);small=ImageFont.truetype(fontpath,17)
-        draw.text((980,25),'DEX5 | tactile grasp',font=font,fill='white')
+        draw.text((980,25),'MAM-Hand | tactile grasp',font=font,fill='white')
         draw.text((24,22),getattr(self,'policy_label','DEX5 simulation'),font=font,fill='white')
         draw.text((980,60),'MuJoCo simulation',font=small,fill=(170,190,210))
         info=self.info()

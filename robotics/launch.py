@@ -3,11 +3,11 @@ import argparse,time,json
 import numpy as np
 import mujoco
 import mujoco.viewer
-from dex5_env import Dex5Env,scripted_action,ROOT
+from mam_env import MamHandEnv,scripted_action,ROOT
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--policy',choices=['scripted','ppo','manual'],default='scripted');p.add_argument('--duration',type=float,default=0);args=p.parse_args()
-    env=Dex5Env(visual=True,randomize=False,action_mode='residual' if args.policy=='ppo' else 'direct');obs,_=env.reset(seed=1000)
+    env=MamHandEnv(visual=True,randomize=False,action_mode='residual' if args.policy=='ppo' else 'direct');obs,_=env.reset(seed=1000)
     running=[True];control=[args.policy!='manual'];reset=[False]
     model=None
     if args.policy=='ppo':
